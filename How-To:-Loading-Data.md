@@ -108,7 +108,7 @@ To load a local file the user needs to navigate to *Event &rarr; Manage Data*, t
 
 Unless there were errors in loading and parsing the file, the user should now see the contents of the file in the 3D scene and the data table.
 
-For details on how to explore the loaded data, refer to (How to%3A)[/ashtipliyski/cms-threejs-event-display/wiki/How-To%3A-Exploring-Event-Data/]
+For details on how to explore the loaded data, refer to (How-To:Explore Event Data)[https://github.com/ashtipliyski/cms-threejs-event-display/wiki/How-To%3A-Explore-Event-Data/]
 
 ## Working with remote data files
 
