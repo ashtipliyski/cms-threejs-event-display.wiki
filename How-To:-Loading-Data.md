@@ -104,12 +104,18 @@ The JSON generation script is implemented as an EDM (Event Data Model) plugin th
 
 In order to allow for quick use of locally generated data files and prevent the conflict of data files stored on a single remote application by different users, the visualiser supports the use of loading of data files from the local filesystem.
 
-To load a local file the user needs to navigate to *Event &rarr; Manage Data*, then select a file from their filesystem by either clicking on the rectangular *drop area* to open a file selection menu or dragging and dropping a collection of files onto it. Once the files have been selected, they should become visible as a list of radio buttons under the drop area. To view the contents of a listed file into the visualiser, the user needs to  select it from the list and press *Load Data*.
+To load a local file the user needs to navigate to *Event &rarr; Manage Data &rarr; Local*, then select a file from their filesystem by either clicking on the rectangular *drop area* to open a file selection menu or dragging and dropping a collection of files onto it. Once the files have been selected, they should become visible as a list of radio buttons under the drop area. To view the contents of a listed file into the visualiser, the user needs to  select it from the list and press *Load Data*.
 
 Unless there were errors in loading and parsing the file, the user should now see the contents of the file in the 3D scene and the data table.
 
-For details on how to explore the loaded data, refer to (How-To:Explore Event Data)[https://github.com/ashtipliyski/cms-threejs-event-display/wiki/How-To%3A-Explore-Event-Data/]
+For details on how to explore the loaded data, refer to [How To: Exploring Event Data](https://github.com/ashtipliyski/cms-threejs-event-display/wiki/How-To:-Exploring-Event-Data)
 
 ## Working with remote data files
 
+The ability to load data files hosted in a central location visible on the internet has also been implemented as part of the visualiser. These can be uploaded over (s)FTP and are stored in the /events folder relative to the application root. To request access to the remote folder please contact the author.
 
+To load a local file the user needs to navigate to *Event &rarr; Manage Data &rarr; Remote*, select one of the listed data files by clicking on it and press *Load Data* to load the contents of the file into the visualiser. The files located in the remote folder are updated every time the visualiser page is loaded (refreshed) so the user can expect near real-time access to the files hosted there.
+
+Unless there were errors in loading and parsing the file, the user should now see the contents of the file in the 3D scene and the data table.
+
+For details on how to explore the loaded data, refer to [How To: Exploring Event Data](https://github.com/ashtipliyski/cms-threejs-event-display/wiki/How-To:-Exploring-Event-Data)
