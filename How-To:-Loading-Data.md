@@ -12,7 +12,9 @@ There are three types of data elements described in the file describing:
 - fitted particle candidates (candidates)
 - true (tracking) particles (TP's)
 
-These elements are structured in the following way:
+### Hierarchy structure
+
+The data elements are structured in the following way:
 
 - events list
   + candidates list
@@ -26,22 +28,48 @@ These elements are structured in the following way:
         - coordinates
         - kinematic parameters(p_t, etc.)
 
-which roughly traslates to the following JSON code
+### JSON sample
+
+Above structure roughly traslates to the following JSON code
 
     {
         "events": [
             {
                 "candidates": [
                     {
-                        "pt": XX,
-                        "coords": [[x1,y1,z1], ... , [xn, yn, zn]]
-                        "stubs":[],
-                        "tp": []
+                        "pt": <value>,
+                        "phi0": <value>,
+                        "q": <value>,
+                        "eta": <value>,
+                        "theta": <value>,
+                        "chi2dof": <value>,
+                        "eta_reg": <value>,
+                        "phi_sec": <value>,
+                        "coords": [[x1,y1,z1], ... , [xn, yn, zn]],
+                        
+                        "stubs":[
+                            "coords": [x,y,z],
+                            "genuine": true/false
+                        ],
+                            
+                        "tp": {
+                            "pt": <value>,
+                            "phi0": <value>,
+                            "q": <value>,
+                            "m": <value>,
+                            "eta": <value>,
+                            "theta": <value>,
+                            "coords": [[x1,y1,z1], ... , [xn, yn, zn]]
+                        }
                     }
                 ]
             }
         ]
     }
+
+### Generating trajectories
+
+
     
 ## Exporting data from CMSSW
 
