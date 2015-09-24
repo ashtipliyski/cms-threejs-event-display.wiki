@@ -4,36 +4,45 @@ Loading data into the visualiser is essential to make use of the application. Th
 
 ## Data format
 
-The visualiser uses a JSON formatted ASCII text file to describe the event data and its components. The use of JSON allows to add structure to the data which in turn allow to relate the different data elements. There are three types of data elements described in the file describing:
+The visualiser uses a JSON formatted ASCII text file to describe the event data and its components. The use of JSON allows to add structure to the data which in turn allow to relate the different data elements. The current implementation of the format also supports multiple events stored in a list, each in a separate *event* object.
+
+There are three types of data elements described in the file describing:
 
 - stubs
 - fitted particle candidates (candidates)
 - true (tracking) particles (TP's)
 
-The current implementation of the format also supports multiple events stored in a list, each 
-
+These elements are structured in the following way:
 
 - events list
   + candidates list
-    = candidate data
+    * candidate data
         - coordinates
         - kinematic parameters (p_t, etc.)
-    = candidate stubs
+    * candidate stubs
         - coordinates
         - descriptive parameters
-    = candidate tp
+    * candidate tp
         - coordinates
         - kinematic parameters(p_t, etc.)
-    
+
+which roughly traslates to the following JSON code
 
     {
         "events": [
             {
-                "candidates": []
+                "candidates": [
+                    {
+                        "pt": XX,
+                        "coords": [[x1,y1,z1], ... , [xn, yn, zn]]
+                        "stubs":[],
+                        "tp": []
+                    }
+                ]
             }
         ]
     }
-
+    
 ## Exporting data from CMSSW
 
 
