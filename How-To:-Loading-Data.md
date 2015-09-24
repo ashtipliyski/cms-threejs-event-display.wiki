@@ -63,9 +63,12 @@ Above structure roughly traslates to the following JSON code
                         }
                     }
                 ]
-            }
+            },
+            ...
         ]
     }
+
+where the top level object also hold descriptive information about the data file itself, such as when the file was generated, the size of the sample, type of events included, etc.
 
 ### Generating trajectories
 
