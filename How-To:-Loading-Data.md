@@ -13,7 +13,11 @@ The visualiser uses a JSON formatted ASCII text file to describe the event data 
 The current implementation of the format also supports multiple events stored in a list, each 
 
     {
-     "events": []
+        "events": [
+            {
+                "candidates": []
+            }
+        ]
     }
 
 ## Exporting data from CMSSW
