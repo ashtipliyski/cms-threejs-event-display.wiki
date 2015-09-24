@@ -20,13 +20,13 @@ The data elements are structured in the following way:
   + candidates list
     * candidate data
         - coordinates
-        - kinematic parameters (p_t, etc.)
+        - kinematic parameters (p<sub>t</sub>, etc.)
     * candidate stubs
         - coordinates
         - descriptive parameters
     * candidate tp
         - coordinates
-        - kinematic parameters(p_t, etc.)
+        - kinematic parameters(p<sub>t</sub>, etc.)
 
 ### JSON sample
 
@@ -37,11 +37,11 @@ Above structure roughly traslates to the following JSON code
             {
                 "candidates": [
                     {
-                        "pt": <value>,
-                        "phi0": <value>,
-                        "q": <value>,
-                        "eta": <value>,
-                        "theta": <value>,
+                        "pt":      <value>,
+                        "phi0":    <value>,
+                        "q":       <value>,
+                        "eta":     <value>,
+                        "theta":   <value>,
                         "chi2dof": <value>,
                         "eta_reg": <value>,
                         "phi_sec": <value>,
@@ -49,15 +49,15 @@ Above structure roughly traslates to the following JSON code
                         
                         "stubs":[
                             "coords": [x,y,z],
-                            "genuine": true/false
+                            "genuine": <true/false>
                         ],
                             
                         "tp": {
-                            "pt": <value>,
-                            "phi0": <value>,
-                            "q": <value>,
-                            "m": <value>,
-                            "eta": <value>,
+                            "pt":    <value>,
+                            "phi0":  <value>,
+                            "q":     <value>,
+                            "m":     <value>,
+                            "eta":   <value>,
                             "theta": <value>,
                             "coords": [[x1,y1,z1], ... , [xn, yn, zn]]
                         }
@@ -72,13 +72,43 @@ where the top level object also hold descriptive information about the data file
 
 ### Generating trajectories
 
+Most of the contents in the data file is taken directly from the simulation objects and is included in the JSON structure as it. This is with the exception of the trajectory coordinates which need to be generated using the kinematic parameters in a format that is suitable for visualisation with the library used for the 3D rendering.
 
+The trajectory of candidates/particles is generated once the kinematic parameters of the object are know and the the strength of magnetic field in which it travels is taken in to account. In the current implementation of the JSON generation script, the following dependence of the position coordinates on kinematic parameters is used:
+
+> x(d<sub>0</sub>, q, &phi;<sub>0</sub>, R, &phi;)
+
+> y(d<sub>0</sub>, q, &phi;<sub>0</sub>, R, &phi;)
+
+> z(z<sub>0</sub>, &theta;, R, &phi;)
+
+where the meaning of the parameters used is:
+
+ - **d<sub>0</sub>**: Impact parameter in x-y plane
+ - **z<sub>0</sub>**: Impact parameter along z-axis
+ - **q**: Particle charge
+ - **R**: Helical radius in cm
+ - **&phi;<sub>0</sub>**: Azimuthal angle of the initial particle momentum 
+ - **&phi;**: Azimuthal angle &phi;(t) - free parameter
+ - **&theta;**: Angle of between a point on the trajectory and z-axis
+
+**Note:** Helical radius is defined as *R = p<sub>T</sub> / (0.003 &times; B &times; q)*, where B is magnetic field strength in Tesla and p<sub>T</sub> transverse momentum in GeV.
+
+To parameterise the trajectory, a collection of points is taken along its length and those are stored in the JSON file. These points are calculated along the trajectory by using the azimuthal angle &phi; as a free parameter. The value of &phi; is incremented until the resultant point is established to lie outside the detector geometry (when it has |z| > 265 cm or radial distance from z-axis, r > 108 cm).
     
-## Exporting data from CMSSW
+## Exporting data from CMSSW (CMS Software)
 
+The JSON generation script is implemented as an EDM (Event Data Model) plugin that needs to be run after the Track Trigger and Track Trigger Associator modules.
 
 ## Working with local data files
 
+In order to allow for quick use of locally generated data files and prevent the conflict of data files stored on a single remote application by different users, the visualiser supports the use of loading of data files from the local filesystem.
+
+To load a local file the user needs to navigate to *Event &rarr; Manage Data*, then select a file from their filesystem by either clicking on the rectangular *drop area* to open a file selection menu or dragging and dropping a collection of files onto it. Once the files have been selected, they should become visible as a list of radio buttons under the drop area. To view the contents of a listed file into the visualiser, the user needs to  select it from the list and press *Load Data*.
+
+Unless there were errors in loading and parsing the file, the user should now see the contents of the file in the 3D scene and the data table.
+
+For details on how to explore the loaded data, refer to (How to%3A)[/ashtipliyski/cms-threejs-event-display/wiki/How-To%3A-Exploring-Event-Data/]
 
 ## Working with remote data files
 
