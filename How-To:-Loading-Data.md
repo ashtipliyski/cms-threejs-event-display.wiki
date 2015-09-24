@@ -12,6 +12,20 @@ The visualiser uses a JSON formatted ASCII text file to describe the event data 
 
 The current implementation of the format also supports multiple events stored in a list, each 
 
+
+- events list
+  + candidates list
+    = candidate data
+        - coordinates
+        - kinematic parameters (p_t, etc.)
+    = candidate stubs
+        - coordinates
+        - descriptive parameters
+    = candidate tp
+        - coordinates
+        - kinematic parameters(p_t, etc.)
+    
+
     {
         "events": [
             {
