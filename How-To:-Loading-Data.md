@@ -4,13 +4,9 @@ Loading data into the visualiser is essential to make use of the application. Th
 
 ## Data format
 
-The visualiser uses a JSON formatted ASCII text file to describe the event data and its components. The use of JSON allows to add structure to the data which in turn allow to relate the different data elements. The current implementation of the format also supports multiple events stored in a list, each in a separate *event* object.
+The visualiser uses a JSON formatted ASCII text file to describe the event data and its components. The use of JSON allows to add structure to the data which in turn allows to relate the different data elements. The current implementation of the format also supports multiple events stored in a list, each in a separate *event* object.
 
-There are three types of data elements described in the file describing:
-
-- stubs
-- fitted particle candidates (candidates)
-- true (tracking) particles (TP's)
+There are three types of data elements described in the file relating to **stubs**, **fitted particle candidates** (candidates) and **true/tracking particles** (TP).
 
 ### Hierarchy structure
 
